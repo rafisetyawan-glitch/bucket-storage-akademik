@@ -1,0 +1,6 @@
+{
+  "name": "Bucket Storage Akademik",
+  "description": "Aplikasi web penyimpanan cloud berbasis Bucket Storage untuk pengelolaan data mahasiswa, dokumen dosen, materi perkuliahan, administrasi, dan arsip akademik.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

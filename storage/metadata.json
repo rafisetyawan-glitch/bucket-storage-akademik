@@ -1,0 +1,364 @@
+{
+  "buckets": [
+    {
+      "id": "bucket-akademik",
+      "name": "bucket-akademik",
+      "description": "Penyimpanan data mahasiswa",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "bucket-dosen",
+      "name": "bucket-dosen",
+      "description": "Penyimpanan data dosen",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "bucket-materi",
+      "name": "bucket-materi",
+      "description": "Penyimpanan materi perkuliahan",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "bucket-administrasi",
+      "name": "bucket-administrasi",
+      "description": "Dokumen administrasi",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "bucket-arsip",
+      "name": "bucket-arsip",
+      "description": "Penyimpanan arsip akademik",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    }
+  ],
+  "folders": [
+    {
+      "id": "fld-seed-1",
+      "bucketId": "bucket-akademik",
+      "name": "Data_Mahasiswa",
+      "parentPath": "",
+      "path": "Data_Mahasiswa",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-2",
+      "bucketId": "bucket-akademik",
+      "name": "Data_Nilai",
+      "parentPath": "",
+      "path": "Data_Nilai",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-3",
+      "bucketId": "bucket-akademik",
+      "name": "Kartu_Rencana_Studi",
+      "parentPath": "",
+      "path": "Kartu_Rencana_Studi",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-4",
+      "bucketId": "bucket-akademik",
+      "name": "Transkrip_Nilai",
+      "parentPath": "",
+      "path": "Transkrip_Nilai",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-5",
+      "bucketId": "bucket-dosen",
+      "name": "Data_Dosen",
+      "parentPath": "",
+      "path": "Data_Dosen",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-6",
+      "bucketId": "bucket-dosen",
+      "name": "RPS",
+      "parentPath": "",
+      "path": "RPS",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-7",
+      "bucketId": "bucket-dosen",
+      "name": "Materi_Pengajaran",
+      "parentPath": "",
+      "path": "Materi_Pengajaran",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-8",
+      "bucketId": "bucket-materi",
+      "name": "Cloud_Computing",
+      "parentPath": "",
+      "path": "Cloud_Computing",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-9",
+      "bucketId": "bucket-materi",
+      "name": "Basis_Data",
+      "parentPath": "",
+      "path": "Basis_Data",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-10",
+      "bucketId": "bucket-materi",
+      "name": "Jaringan_Komputer",
+      "parentPath": "",
+      "path": "Jaringan_Komputer",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-11",
+      "bucketId": "bucket-administrasi",
+      "name": "Surat_Keputusan",
+      "parentPath": "",
+      "path": "Surat_Keputusan",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-12",
+      "bucketId": "bucket-administrasi",
+      "name": "Jadwal_Ujian",
+      "parentPath": "",
+      "path": "Jadwal_Ujian",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-13",
+      "bucketId": "bucket-administrasi",
+      "name": "Berita_Acara",
+      "parentPath": "",
+      "path": "Berita_Acara",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-14",
+      "bucketId": "bucket-arsip",
+      "name": "Arsip_Wisuda",
+      "parentPath": "",
+      "path": "Arsip_Wisuda",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-15",
+      "bucketId": "bucket-arsip",
+      "name": "Akreditasi_Prodi",
+      "parentPath": "",
+      "path": "Akreditasi_Prodi",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "fld-seed-16",
+      "bucketId": "bucket-arsip",
+      "name": "Laporan_Semester",
+      "parentPath": "",
+      "path": "Laporan_Semester",
+      "createdAt": "2026-11-17T08:30:00.000Z"
+    }
+  ],
+  "files": [
+    {
+      "id": "file-seed-1",
+      "bucketId": "bucket-akademik",
+      "folderPath": "Data_Mahasiswa",
+      "name": "Daftar_Mahasiswa_SI_Semester_5.xlsx",
+      "extension": "XLSX",
+      "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sizeBytes": 6838,
+      "storageKey": "file-seed-1_Daftar_Mahasiswa_SI_Semester_5.xlsx",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-2",
+      "bucketId": "bucket-akademik",
+      "folderPath": "Kartu_Rencana_Studi",
+      "name": "KRS_Gasal_2026_2027.pdf",
+      "extension": "PDF",
+      "mimeType": "application/pdf",
+      "sizeBytes": 764,
+      "storageKey": "file-seed-2_KRS_Gasal_2026_2027.pdf",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-3",
+      "bucketId": "bucket-akademik",
+      "folderPath": "Transkrip_Nilai",
+      "name": "Transkrip_Nilai_Sementara.pdf",
+      "extension": "PDF",
+      "mimeType": "application/pdf",
+      "sizeBytes": 772,
+      "storageKey": "file-seed-3_Transkrip_Nilai_Sementara.pdf",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-4",
+      "bucketId": "bucket-akademik",
+      "folderPath": "Data_Nilai",
+      "name": "Rekap_Nilai_Cloud_Computing.xlsx",
+      "extension": "XLSX",
+      "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sizeBytes": 6840,
+      "storageKey": "file-seed-4_Rekap_Nilai_Cloud_Computing.xlsx",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-5",
+      "bucketId": "bucket-dosen",
+      "folderPath": "Data_Dosen",
+      "name": "Profil_Dosen_Pengampu_SI.docx",
+      "extension": "DOCX",
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sizeBytes": 9801,
+      "storageKey": "file-seed-5_Profil_Dosen_Pengampu_SI.docx",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-6",
+      "bucketId": "bucket-dosen",
+      "folderPath": "RPS",
+      "name": "RPS_Cloud_Computing_2026.pdf",
+      "extension": "PDF",
+      "mimeType": "application/pdf",
+      "sizeBytes": 777,
+      "storageKey": "file-seed-6_RPS_Cloud_Computing_2026.pdf",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-7",
+      "bucketId": "bucket-dosen",
+      "folderPath": "Materi_Pengajaran",
+      "name": "Modul_Praktikum_Bucket_Storage.docx",
+      "extension": "DOCX",
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sizeBytes": 9795,
+      "storageKey": "file-seed-7_Modul_Praktikum_Bucket_Storage.docx",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-8",
+      "bucketId": "bucket-materi",
+      "folderPath": "Cloud_Computing",
+      "name": "Pertemuan_01_Pengantar_Cloud.pdf",
+      "extension": "PDF",
+      "mimeType": "application/pdf",
+      "sizeBytes": 780,
+      "storageKey": "file-seed-8_Pertemuan_01_Pengantar_Cloud.pdf",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-9",
+      "bucketId": "bucket-materi",
+      "folderPath": "Cloud_Computing",
+      "name": "Diagram_Arsitektur_Bucket_Storage.jpg",
+      "extension": "JPG",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 134,
+      "storageKey": "file-seed-9_Diagram_Arsitektur_Bucket_Storage.jpg",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-10",
+      "bucketId": "bucket-materi",
+      "folderPath": "Basis_Data",
+      "name": "Normalisasi_Skema_Relasional.pdf",
+      "extension": "PDF",
+      "mimeType": "application/pdf",
+      "sizeBytes": 766,
+      "storageKey": "file-seed-10_Normalisasi_Skema_Relasional.pdf",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-11",
+      "bucketId": "bucket-administrasi",
+      "folderPath": "Surat_Keputusan",
+      "name": "SK_Pengampu_Mata_Kuliah_Gasal.pdf",
+      "extension": "PDF",
+      "mimeType": "application/pdf",
+      "sizeBytes": 774,
+      "storageKey": "file-seed-11_SK_Pengampu_Mata_Kuliah_Gasal.pdf",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-12",
+      "bucketId": "bucket-administrasi",
+      "folderPath": "Jadwal_Ujian",
+      "name": "Jadwal_UAS_Reguler_CK_CS.xlsx",
+      "extension": "XLSX",
+      "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sizeBytes": 6831,
+      "storageKey": "file-seed-12_Jadwal_UAS_Reguler_CK_CS.xlsx",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-13",
+      "bucketId": "bucket-administrasi",
+      "folderPath": "Berita_Acara",
+      "name": "Format_Berita_Acara_Ujian.docx",
+      "extension": "DOCX",
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sizeBytes": 9804,
+      "storageKey": "file-seed-13_Format_Berita_Acara_Ujian.docx",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-14",
+      "bucketId": "bucket-arsip",
+      "folderPath": "Arsip_Wisuda",
+      "name": "Buku_Wisuda_Periode_2026.pdf",
+      "extension": "PDF",
+      "mimeType": "application/pdf",
+      "sizeBytes": 761,
+      "storageKey": "file-seed-14_Buku_Wisuda_Periode_2026.pdf",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-15",
+      "bucketId": "bucket-arsip",
+      "folderPath": "Akreditasi_Prodi",
+      "name": "Borang_Akreditasi_Sistem_Informasi.docx",
+      "extension": "DOCX",
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sizeBytes": 9798,
+      "storageKey": "file-seed-15_Borang_Akreditasi_Sistem_Informasi.docx",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-seed-16",
+      "bucketId": "bucket-arsip",
+      "folderPath": "Laporan_Semester",
+      "name": "Rekap_Evaluasi_Pembelajaran_2026.xlsx",
+      "extension": "XLSX",
+      "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "sizeBytes": 6832,
+      "storageKey": "file-seed-16_Rekap_Evaluasi_Pembelajaran_2026.xlsx",
+      "uploadedAt": "2026-11-17T08:30:00.000Z"
+    },
+    {
+      "id": "file-61025c49",
+      "bucketId": "bucket-akademik",
+      "folderPath": "",
+      "name": "file-112de070_21_Modul_Metodologi_Riset.docx",
+      "extension": "DOCX",
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sizeBytes": 14342,
+      "storageKey": "file-61025c49_file-112de070_21_Modul_Metodologi_Riset.docx",
+      "uploadedAt": "2026-12-11T11:11:20.966Z"
+    },
+    {
+      "id": "file-61765543",
+      "bucketId": "bucket-dosen",
+      "folderPath": "",
+      "name": "file-112de070_21_Modul_Metodologi_Riset.docx",
+      "extension": "DOCX",
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sizeBytes": 14342,
+      "storageKey": "file-61765543_file-112de070_21_Modul_Metodologi_Riset.docx",
+      "uploadedAt": "2026-12-11T11:12:10.009Z"
+    }
+  ]
+}
