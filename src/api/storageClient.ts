@@ -1,3 +1,4 @@
+import { upload as uploadToVercelBlob } from '@vercel/blob/client';
 import {
   MAX_UPLOAD_BATCH_BYTES,
   getFileExtension,
@@ -216,6 +217,17 @@ async function readFileAsSafeBlob(file: File): Promise<{ name: string; blob: Blo
   return { name: file.name || 'dokumen', blob };
 }
 
+async function isVercelBlobEnabled(): Promise<boolean> {
+  try {
+    const res = await fetch('/api/blob-status');
+    if (!res.ok) return false;
+    const data = (await res.json()) as { enabled?: boolean };
+    return Boolean(data.enabled);
+  } catch {
+    return false;
+  }
+}
+
 export async function uploadFilesApi(
   bucketId: string,
   folderPath: string,
@@ -243,6 +255,58 @@ export async function uploadFilesApi(
   }
 
   const bufferedFiles = await Promise.all(valid.map((file) => readFileAsSafeBlob(file)));
+
+  if (await isVercelBlobEnabled()) {
+    const allUploaded: StorageSnapshot['files'] = [];
+    let latestSnapshot: StorageSnapshot | null = null;
+
+    for (let idx = 0; idx < valid.length; idx++) {
+      const file = valid[idx];
+      const safeItem = bufferedFiles[idx];
+      const safeName = safeItem.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const pathname = `${bucketId}/${Date.now()}-${safeName}`;
+
+      const blob = await uploadToVercelBlob(pathname, safeItem.blob, {
+        access: 'public',
+        handleUploadUrl: '/api/blob-upload',
+      });
+
+      const regRes = await safeFetch('/api/files/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          bucketId,
+          folderPath,
+          name: safeItem.name,
+          sizeBytes: file.size,
+          mimeType: file.type || blob.contentType,
+          blobUrl: blob.url,
+        }),
+      });
+
+      const regData = await parseJsonOrThrow<{
+        uploaded?: StorageSnapshot['files'];
+        snapshot?: unknown;
+      }>(regRes);
+
+      if (Array.isArray(regData.uploaded)) {
+        allUploaded.push(...regData.uploaded);
+      }
+      latestSnapshot = requireSnapshot(regData.snapshot);
+    }
+
+    if (!latestSnapshot) {
+      throw new Error('Data penyimpanan dari server tidak lengkap.');
+    }
+
+    return {
+      uploaded: allUploaded,
+      rejected: [...invalidType],
+      oversized,
+      snapshot: latestSnapshot,
+    };
+  }
+
   const batches = partitionUploadBatch(
     bufferedFiles.map((item, idx) => ({
       name: item.name,
@@ -273,7 +337,6 @@ export async function uploadFilesApi(
     } catch (firstErr) {
       const message = firstErr instanceof Error ? firstErr.message : '';
       if (message.includes('Koneksi ke server terputus')) {
-        // Retry once in case the container/proxy had a brief transient reset
         responseData = await postUploadBatchXhr(buildFormData());
       } else {
         throw firstErr;
@@ -338,7 +401,6 @@ export function fetchFileBlobApi(fileId: string, inline = false): Promise<Blob> 
     const url = `/api/files/${encodeURIComponent(fileId)}/download${inline ? '?inline=1' : ''}`;
     xhr.open('GET', url, true);
     xhr.responseType = 'blob';
-    xhr.withCredentials = true;
     xhr.timeout = 120_000;
 
     xhr.onload = async () => {
