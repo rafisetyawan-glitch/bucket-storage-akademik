@@ -1,3 +1,5 @@
+import { del } from '@vercel/blob';
+import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -268,6 +270,79 @@ export async function createApp() {
     res.json({ snapshot });
   });
 
+  // Cek apakah Vercel Blob aktif
+  app.get('/api/blob-status', (_req: Request, res: Response) => {
+    res.json({ enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN) });
+  });
+
+  // Token handler untuk client upload langsung ke Vercel Blob (> 4.5 MB)
+  app.post('/api/blob-upload', async (req: Request, res: Response) => {
+    if (!process.env.BLOB_READ_WRITE_TOKEN) {
+      res.status(501).json({ error: 'Vercel Blob belum dikonfigurasi.' });
+      return;
+    }
+    try {
+      const body = req.body as HandleUploadBody;
+      const jsonResponse = await handleUpload({
+        body,
+        request: req,
+        onBeforeGenerateToken: async () => ({
+          maximumSizeInBytes: 25 * 1024 * 1024,
+          addRandomSuffix: true,
+        }),
+        onUploadCompleted: async () => {},
+      });
+      res.json(jsonResponse);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Gagal membuat token unggah Blob.';
+      res.status(400).json({ error: message });
+    }
+  });
+
+  // Simpan metadata file setelah berhasil diunggah ke Vercel Blob
+  app.post('/api/files/register', (req: Request, res: Response) => {
+    const snapshot = readSnapshot();
+    const bucketId = typeof req.body?.bucketId === 'string' ? req.body.bucketId : '';
+    const folderPath = typeof req.body?.folderPath === 'string' ? req.body.folderPath : '';
+    const name = typeof req.body?.name === 'string' ? path.basename(req.body.name) : '';
+    const sizeBytes = typeof req.body?.sizeBytes === 'number' ? req.body.sizeBytes : 0;
+    const blobUrl = typeof req.body?.blobUrl === 'string' ? req.body.blobUrl : '';
+    const rawMime = typeof req.body?.mimeType === 'string' ? req.body.mimeType : '';
+
+    if (!snapshot.buckets.some((b) => b.id === bucketId)) {
+      res.status(404).json({ error: 'Bucket tujuan tidak ditemukan.' });
+      return;
+    }
+    if (!name || !blobUrl.startsWith('https://')) {
+      res.status(400).json({ error: 'Data file Blob tidak valid.' });
+      return;
+    }
+    if (!isAllowedFileExtension(name)) {
+      res.status(400).json({ error: `Format file tidak didukung (${name}).` });
+      return;
+    }
+    if (sizeBytes > 25 * 1024 * 1024) {
+      res.status(400).json({ error: 'Ukuran file maksimal 25 MB per file.' });
+      return;
+    }
+
+    const extension = getFileExtension(name);
+    const record: FileItem = {
+      id: `file-${crypto.randomUUID().slice(0, 8)}`,
+      bucketId,
+      folderPath,
+      name,
+      extension,
+      mimeType: MIME_MAP[extension] || rawMime || 'application/octet-stream',
+      sizeBytes,
+      storageKey: blobUrl,
+      uploadedAt: new Date().toISOString(),
+    };
+    snapshot.files.push(record);
+    writeSnapshot(snapshot);
+    res.status(201).json({ uploaded: [record], rejected: [], snapshot });
+  });
+
   // Upload files
   app.post('/api/upload', upload.array('files', 20), (req: Request, res: Response) => {
     const snapshot = readSnapshot();
@@ -355,6 +430,10 @@ export async function createApp() {
       res.status(404).json({ error: 'File tidak ditemukan.' });
       return;
     }
+    if (record.storageKey.startsWith('https://')) {
+      res.redirect(302, record.storageKey);
+      return;
+    }
 
     const diskPath = path.join(OBJECTS_DIR, record.storageKey);
     if (!fs.existsSync(diskPath)) {
@@ -415,7 +494,7 @@ export async function createApp() {
   });
 
   // Delete file
-  app.delete('/api/files/:fileId', (req: Request, res: Response) => {
+  app.delete('/api/files/:fileId', async (req: Request, res: Response) => {
     const snapshot = readSnapshot();
     const fileId = String(req.params.fileId || '');
     const record = snapshot.files.find((f) => f.id === fileId);
@@ -424,9 +503,19 @@ export async function createApp() {
       return;
     }
 
-    const diskPath = path.join(OBJECTS_DIR, record.storageKey);
-    if (fs.existsSync(diskPath)) {
-      fs.unlinkSync(diskPath);
+    if (record.storageKey.startsWith('https://')) {
+      if (process.env.BLOB_READ_WRITE_TOKEN) {
+        try {
+          await del(record.storageKey);
+        } catch {
+          // Abaikan jika gagal hapus di Blob
+        }
+      }
+    } else {
+      const diskPath = path.join(OBJECTS_DIR, record.storageKey);
+      if (fs.existsSync(diskPath)) {
+        fs.unlinkSync(diskPath);
+      }
     }
 
     snapshot.files = snapshot.files.filter((f) => f.id !== fileId);
